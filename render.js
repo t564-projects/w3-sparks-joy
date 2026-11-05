@@ -43,19 +43,7 @@ function drawTerrain() {
 		drawLine(p.a, p.la, sx, p.f);
 		drawLine(p.b, p.lb, sx, p.f);
 	}
-	drawGroundAhead();
 	drawLeftFade();
-}
-
-// Plain ground lines from the pen to the right edge, so the screen is never empty
-// while the pen is still scribbling the trees and towers on top of them.
-function drawGroundAhead() {
-	const p = pieces.find((q) => q.f < 1);
-	if (!p) return;
-	const tip = pointAlong(p.a, p.la, p.f * p.la[p.la.length - 1]);
-	const x0 = Math.max(0, p.x0 + tip.x - dist);
-	line(x0, GROUND_Y, viewW + 20, GROUND_Y);
-	line(x0, GROUND_Y + 2 * SCALE, viewW + 20, GROUND_Y + 2 * SCALE);
 }
 
 // Draws the line up to fraction f of its length; returns where the pen tip is.
@@ -116,7 +104,7 @@ function drawBuildLabel() {
 	textFont("monospace");
 	textSize(12);
 	textAlign(LEFT, BOTTOM);
-	text("build: pen v5", 16, LOGICAL_H - 12);
+	text("build: pen v6", 16, LOGICAL_H - 12);
 }
 
 function drawTrail() {

@@ -222,14 +222,14 @@ function onJumpPress() {
 }
 
 // The pen draws the first piece that is not finished yet, as fast as it can,
-// but never further right than PEN_X_FRAC of the screen width.
+// but never further right than the edge of the screen (plus PEN_OVERSHOOT).
 function stepPen() {
 	const p = pieces.find((q) => q.f < 1);
 	if (!p) return;
 	const total = p.la[p.la.length - 1];
 	const nf = Math.min(1, p.f + p.penSpeed / total);
 	const tip = pointAlong(p.a, p.la, nf * total);
-	if (p.x0 + tip.x - dist <= viewW * PEN_X_FRAC) p.f = nf;
+	if (p.x0 + tip.x - dist <= viewW + PEN_OVERSHOOT) p.f = nf;
 }
 
 // One simulation step (1/60 s).

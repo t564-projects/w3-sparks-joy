@@ -10,8 +10,8 @@ const STROKE_W = 4;
 
 // The line draws itself, like in the original sketch: a pen scribbles the landscape ahead
 // of the spark (fast, independent of the scroll), and the oldest part of the line fades
-// away on the left. Ground lines already run to the right edge, so the screen is never empty.
-const PEN_X_FRAC = 0.73; // the pen never draws further right than this share of the screen width
+// away on the left.
+const PEN_OVERSHOOT = 30; // the pen draws out to just past the right edge of the screen
 const PEN_FLAT_SPEED = 14; // pen speed on flat ground, in pixels per frame
 const PEN_SHAPE_FRAMES = 45; // a tree or tower is scribbled in about this many frames
 const LEFT_FADE = 170; // width of the fade on the left edge
