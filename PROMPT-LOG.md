@@ -137,6 +137,14 @@ Yes: fixing the right side had changed two things, the pen limit (from 73% of th
 
 > it looks weird now, it just show out of nowhere, go back to the way it was when the screen was broken and just expand it without changing the way you create it
 
-Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 17,559 output, 21,549 new input, 2,075,922 cached input, over 9 model calls (measured before the turn finished, so slightly low).
+Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 18,670 output, 23,326 new input, 2,550,138 cached input, over 11 model calls.
 
 The plain ground lines I had added ahead of the pen made the ground appear out of nowhere, so I removed them. The pen is back to drawing the way it did before (same speed, no boost, nothing drawn ahead of it); the only difference from that version is that it now reaches the right edge of the full-width screen. Measured: after the first few seconds the drawn line stays around 90 to 100% of the screen width; in the first seconds the pen is still drawing its way across from the left, like in the original. Build label reads "pen v6". Commit `de1bd68`.
+
+## 17. The double house you can't pass
+
+> there is a little double house with the first one with a chimini that I cant pass, seems to be done wrongly, can you fix it?
+
+Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 23,706 output, 24,828 new input, 2,168,982 cached input, over 9 model calls (measured before the turn finished, so slightly low).
+
+That was piece #18, two houses so close together that a single jump only cleared it if pressed in a 2-frame window (about 1/30 of a second); my earlier test had shown this, but I had only judged pieces by height. Added `check.js`: at load every piece is played in the background with many jump timings (start speed and top speed) and dropped if it has no comfortable window. It removed the double house, one other tight piece (#24) and the tightest double-jump piece (#30), leaving 13 single and 7 double pieces. The check takes about 0.3 seconds at load. Commit `b4ac5d9`.
