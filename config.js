@@ -44,3 +44,8 @@ const BANNER_FRAMES = 240; // how long the "double jump unlocked" message shows
 const SINGLE_MAX_FRAC = 0.8; // single-jump pieces: at most 80% of a single jump's height
 const DOUBLE_MIN_FRAC = 1.15; // double-jump pieces: taller than a single jump can reach
 const DOUBLE_MAX_FRAC = 0.8; // ...but at most 80% of a double jump's height
+
+// Every piece is tested at load by playing it with many different jump timings. A piece is only
+// used if it can be beaten comfortably, at both the starting speed and the top speed.
+const MIN_SINGLE_WINDOW = 12; // single-jump pieces: frames in which pressing jump still clears it
+const MIN_DOUBLE_PAIRS = 250; // double-jump pieces: working (first press, second press) timings

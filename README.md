@@ -23,7 +23,7 @@ A server is needed because the sketch loads images, which browsers block from `f
 
 The line draws itself, like in the original sketch: a pen scribbles each tree and tower into place ahead of the spark (fast, on its own pace, not tied to the scroll), and the oldest part of the line fades away on the left.
 
-The landscape pieces are still the hand-drawn shapes from the original sketch, picked at random. When the game loads, it measures how tall each piece is and sorts them using the jump height: short pieces can be cleared with one jump, taller ones need a double jump. Nothing is labelled by hand.
+The landscape pieces are still the hand-drawn shapes from the original sketch, picked at random. When the game loads, it measures how tall each piece is and sorts them using the jump height: short pieces can be cleared with one jump, taller ones need a double jump. Nothing is labelled by hand. It then plays every piece in the background with many different jump timings and drops the ones that are too hard to beat (about a third of a second at load).
 
 [PROMPT-LOG.md](PROMPT-LOG.md) records the prompts used to build it.
 
@@ -33,6 +33,7 @@ The landscape pieces are still the hand-drawn shapes from the original sketch, p
 - `config.js` has the settings (jump, speed, when double jump unlocks)
 - `trace.js` reads the PNGs and turns the lines into shapes (from the original sketch)
 - `pieces.js` measures the pieces and sorts them into single and double jump pieces
+- `check.js` plays every piece in the background and drops the ones that are too hard
 - `game.js` has the rules: jumping, collisions, score, terrain
 - `render.js` draws everything
 - `sketch.js` connects it all to p5

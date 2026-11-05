@@ -14,7 +14,7 @@
   <script>
     // load the game scripts with a changing ?v= so the browser never shows an old copy
     const v = Date.now();
-    for (const f of ["config", "trace", "pieces", "game", "render", "sketch"]) {
+    for (const f of ["config", "trace", "pieces", "game", "check", "render", "sketch"]) {
       document.write('<script src="' + f + '.js?v=' + v + '"><\/script>');
     }
   </script>

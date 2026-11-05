@@ -3,6 +3,9 @@
 // Visible width of the game in game units (set from the window size, see updateView).
 let viewW = LOGICAL_W;
 
+// true while check.js plays pieces in the background to test them (no drawing, no side effects)
+let simulating = false;
+
 let state = "ready"; // "ready" | "playing" | "over"
 let overFrame = 0;
 
@@ -192,6 +195,7 @@ function tryJump() {
 }
 
 function burst(x, y, n, power) {
+	if (simulating) return;
 	for (let i = 0; i < n; i++) {
 		const a = random(TWO_PI);
 		particles.push({ x, y, vx: Math.cos(a) * power * random(0.5, 1), vy: Math.sin(a) * power * random(0.5, 1), life: 22 });
@@ -200,6 +204,7 @@ function burst(x, y, n, power) {
 
 function die() {
 	state = "over";
+	if (simulating) return;
 	overFrame = frameCount;
 	banner = 0;
 	if (cleared > best) {
@@ -234,8 +239,10 @@ function stepPen() {
 
 // One simulation step (1/60 s).
 function stepGame() {
-	updateParticles();
-	stepPen();
+	if (!simulating) {
+		updateParticles();
+		stepPen();
+	}
 	if (state !== "playing") return;
 
 	speed = Math.min(SPEED_MAX, SPEED_START + cleared * SPEED_PER_OBSTACLE);
@@ -298,7 +305,7 @@ function stepGame() {
 	trail.unshift(h);
 	if (trail.length > 16) trail.pop();
 
-	generateAhead();
+	if (!simulating) generateAhead();
 }
 
 function updateParticles() {

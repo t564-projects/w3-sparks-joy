@@ -3,7 +3,8 @@
 // the scrolling line landscape is now an endless runner. Jump over the pieces of the landscape!
 //
 // config.js  - settings    trace.js  - reads the hand-drawn PNGs
-// pieces.js  - measures the pieces    game.js - rules    render.js - drawing
+// pieces.js  - measures the pieces    check.js - drops pieces that are too hard
+// game.js - rules    render.js - drawing
 
 let assets1;
 let assets2;
@@ -22,6 +23,7 @@ function setup() {
 		onJumpPress();
 	});
 	buildPieceLibrary([assets1, assets2]);
+	dropUnbeatablePieces();
 	loadBest();
 	resetGame();
 }
