@@ -1,0 +1,70 @@
+# Prompt log
+
+Each entry: the prompt as I sent it, a short description of what was built, and the commit that holds it. Newest at the bottom. "No commit" means the turn was a question or setup with nothing to commit on its own.
+
+Each entry also lists the model and token usage for that prompt, read from the Claude Code session transcript. "New input" is what the model read fresh (including text written to the cache); "cached input" is earlier conversation re-read from the cache on every model call, so it is large and grows as the conversation does. Output tokens are what the model wrote, including tool calls.
+
+## 1. Create the GitHub repo
+
+> lets start by creating a repo on my github for this folder. it should be under t564-projects/w3-sparks-joy
+
+Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 751 output, 15,992 new input, 137,199 cached input, over 4 model calls.
+
+The folder was empty, so I ran `git init` on `main` and created the private repo `t564-projects/w3-sparks-joy` with `origin` set. Private because no visibility was given. No commit.
+
+## 2. Copy the OpenProcessing sketch
+
+> now, can you access the code from the link? I want to remix it. So, maybe we can first copy it here and then we will make my changes: https://openprocessing.org/@lfares/3054716
+
+Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 2,554 output, 5,369 new input, 276,290 cached input, over 7 model calls.
+
+Pulled the sketch "linescape game" through OpenProcessing's public API: `sketch.js`, `Tracer.js`, `ScrollingTracer.js` and the two PNG assets, plus an `index.html` to run it locally with p5 1.11.11. Committed with the next entry.
+
+## 3. Test it, commit, README
+
+> test it and commit for me, and write a short/easy readme to it
+
+Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 3,418 output, 8,901 new input, 338,738 cached input, over 8 model calls.
+
+Served the folder and ran it in headless Chrome: all files loaded, the line drew, no JavaScript errors. Wrote a short README (what it is, how to run it, the files) and committed the untouched copy. Commit `cd6201f` (amended by entry 4).
+
+## 4. Link and class note in the README
+
+> did you also added the link to my project I shared here in the readme?
+> it should also say that this is part of the EDU T564A Class on the week 3 to build something that sparks joy by remixing projects from OpenProcessing community
+
+Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 854 output, 1,120 new input, 138,356 cached input, over 3 model calls.
+
+The link was already there. Added a line saying the project is part of the EDU T564A class, Week 3. Amended the commit. Commit `cd6201f`.
+
+## 5. The game idea: review and questions
+
+> now, my vision for this is as follows:
+> do you know that google little game that shows up when you are like out of connection where you press space or the mouse and just jump and stuff? I want to remix this project that we have there with the sketch to build this little game. It can have a single jump and a double jump. Maybe have the character be something that makes sense with the sketchs as well. And make sure to have a little score on the top, a restart, and that the sketches show only single jumps for 10 times than it starts with sketches that can match double jump and it goes from there.
+> Let me know if you have any questions, concerns, or if you see any gaps on this
+
+Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 5,989 output, 33,457 new input, 443,905 cached input, over 9 model calls.
+
+Read all the code and found the gaps: the pieces have no known sizes, the scroll speed isn't constant, and there are no collisions. Proposed a plan and asked about the character, the score, progression, controls and pits. No commit.
+
+## 6. Build the game
+
+> cant it be unknown pieces like it is right now but with height limits or something?
+> for the questions:
+> 1. fine, lets see
+> 2. yeat, obstacles cleared is better for this
+> 3. yeah, exactly - make sure to let the user know when double jump starts on the top
+> 4. nice
+> 5. no pits for now
+
+Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 181,128 output, 236,482 new input, 4,297,947 cached input, over 44 model calls.
+
+Built **linescape run**. The pieces stay random and unlabeled: at load each one is measured and sorted by the jump height into a single-jump pool and a double-jump pool. Added the spark character, single and double jump, an obstacles-cleared score, a saved best score, a Restart button, and a "double jump unlocked" banner after the 10th obstacle. Split the code into `config.js`, `trace.js`, `pieces.js`, `game.js`, `render.js` and `sketch.js`, and removed the two tracer files. Tested every piece with thousands of simulated jump timings: all single pieces are beatable and no double piece can be beaten with one jump. Fixed the wall check so stairs behave the same at any speed. Commit `0764e28`.
+
+## 7. Keep a prompt log
+
+> also, can we keep a track of the prompts I am sending here, same thing we did for the w2-makes-life-easier project (you can access in the git/ folder as well to see how it looks and copy it)
+
+Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 3,645 output, 14,091 new input, 1,301,758 cached input, over 10 model calls (measured before the turn finished, so slightly low).
+
+Created this file in the same format as the one in `w2-make-life-easier`, and linked it from the README. Commit: the one that adds this file (a commit can't contain its own id).

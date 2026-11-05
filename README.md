@@ -23,6 +23,8 @@ A server is needed because the sketch loads images, which browsers block from `f
 
 The landscape pieces are still the hand-drawn shapes from the original sketch, picked at random. When the game loads, it measures how tall each piece is and sorts them using the jump height: short pieces can be cleared with one jump, taller ones need a double jump. Nothing is labelled by hand.
 
+[PROMPT-LOG.md](PROMPT-LOG.md) records the prompts used to build it.
+
 ## Files
 
 - `index.html` loads p5 and the scripts
