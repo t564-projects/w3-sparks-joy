@@ -21,19 +21,19 @@ function playPiece(piece, presses, doubleOn, speedCleared) {
 	return true;
 }
 
-// How many first-press frames clear the piece with a single jump.
-function singleWindow(piece, speedCleared) {
+// How many first-press frames clear the piece with a single jump (stops counting at `need`).
+function singleWindow(piece, speedCleared, need) {
 	let n = 0;
-	for (let f = 0; f < 200; f++) if (playPiece(piece, [f], false, speedCleared)) n++;
+	for (let f = 0; f < 200 && n < need; f++) if (playPiece(piece, [f], false, speedCleared)) n++;
 	return n;
 }
 
 // How many (first press, second press) timings clear the piece with a double jump
-// (counted on a coarse grid and scaled up to the full count).
-function doublePairs(piece, speedCleared) {
+// (counted on a coarse grid and scaled up to the full count; stops counting at `need`).
+function doublePairs(piece, speedCleared, need) {
 	const STEP = 3;
 	let n = 0;
-	for (let f = 0; f < 200; f += STEP) {
+	for (let f = 0; f < 200 && n * STEP * STEP < need; f += STEP) {
 		for (let d = 1; d <= 40; d += STEP) {
 			if (playPiece(piece, [f, f + d], true, speedCleared)) n++;
 		}
@@ -41,19 +41,49 @@ function doublePairs(piece, speedCleared) {
 	return n * STEP * STEP;
 }
 
-function dropUnbeatablePieces() {
-	simulating = true;
+// The check runs a little at a time, one piece after another, while the "checking pieces"
+// screen is showing, so it never blocks the page for long (some sites stop long loops).
+let checkQueue = null;
+let checkKept = { single: [], double: [] };
+let checkDropped = [];
+let checkTotal = 0;
+let checkMs = 0;
+
+function startPieceCheck() {
+	checkQueue = [
+		...singlePool.map((piece) => ({ piece, kind: "single" })),
+		...doublePool.map((piece) => ({ piece, kind: "double" })),
+	];
+	checkTotal = checkQueue.length;
+	checkKept = { single: [], double: [] };
+	checkDropped = [];
+	checkMs = 0;
+}
+
+function checkProgress() {
+	return checkTotal ? 1 - checkQueue.length / checkTotal : 1;
+}
+
+// Tests the next piece (one piece per call keeps each step short).
+// Returns true when every piece has been tested.
+function stepPieceCheck() {
 	const t0 = performance.now();
-	const report = [];
-	const keep = (pool, test, min) =>
-		pool.filter((p) => {
-			const w = Math.min(test(p, 0), test(p, 100));
-			if (w < min) report.push("dropped piece " + pieceLibrary.indexOf(p) + " (timing window " + w + ")");
-			return w >= min;
-		});
-	singlePool = keep(singlePool, singleWindow, MIN_SINGLE_WINDOW);
-	doublePool = keep(doublePool, doublePairs, MIN_DOUBLE_PAIRS);
+	simulating = true;
+	const { piece, kind } = checkQueue.shift();
+	const need = kind === "single" ? MIN_SINGLE_WINDOW : MIN_DOUBLE_PAIRS;
+	const test = kind === "single" ? singleWindow : doublePairs;
+	const w = Math.min(test(piece, 0, need), test(piece, 100, need));
+	if (w >= need) checkKept[kind].push(piece);
+	else checkDropped.push("piece " + pieceLibrary.indexOf(piece) + " (window " + w + ")");
 	simulating = false;
-	const ms = Math.round(performance.now() - t0);
-	console.log("piece check: " + singlePool.length + " single + " + doublePool.length + " double pieces kept in " + ms + " ms" + (report.length ? "; " + report.join(", ") : ""));
+	checkMs += performance.now() - t0;
+	if (checkQueue.length) return false;
+	singlePool = checkKept.single;
+	doublePool = checkKept.double;
+	console.log(
+		"piece check: " + singlePool.length + " single + " + doublePool.length + " double pieces kept in " +
+			Math.round(checkMs) + " ms" + (checkDropped.length ? "; dropped " + checkDropped.join(", ") : "")
+	);
+	checkQueue = null;
+	return true;
 }

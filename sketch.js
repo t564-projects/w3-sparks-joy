@@ -23,12 +23,16 @@ function setup() {
 		onJumpPress();
 	});
 	buildPieceLibrary([assets1, assets2]);
-	dropUnbeatablePieces();
 	loadBest();
-	resetGame();
+	startPieceCheck(); // tests the pieces a few at a time, the game starts when it is done
 }
 
 function draw() {
+	if (checkQueue) {
+		if (stepPieceCheck()) resetGame();
+		drawChecking();
+		return;
+	}
 	// fixed 60 steps per second, whatever the screen's refresh rate
 	acc += Math.min(deltaTime, 50);
 	while (acc >= 1000 / 60) {

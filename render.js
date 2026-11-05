@@ -97,6 +97,17 @@ function drawSpark() {
 	pop();
 }
 
+// Shown for a moment at the start while the pieces are being tested.
+function drawChecking() {
+	background(0);
+	noStroke();
+	fill(170);
+	textFont("monospace");
+	textAlign(CENTER, CENTER);
+	textSize(18);
+	text("checking pieces... " + Math.round(checkProgress() * 100) + "%", width / 2, height / 2);
+}
+
 // Small label so it is obvious which version of the game is loaded.
 function drawBuildLabel() {
 	noStroke();
