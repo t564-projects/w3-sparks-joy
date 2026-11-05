@@ -21,7 +21,7 @@ A server is needed because the sketch loads images, which browsers block from `f
 
 ## How it works
 
-The line draws itself: two glowing pen tips scribble each tree and tower into place just before it scrolls into play, and the oldest part of the line fades away on the left, like in the original sketch.
+The line draws itself, like in the original sketch: a pen scribbles each tree and tower into place ahead of the spark (fast, on its own pace, not tied to the scroll), and the oldest part of the line fades away on the left.
 
 The landscape pieces are still the hand-drawn shapes from the original sketch, picked at random. When the game loads, it measures how tall each piece is and sorts them using the jump height: short pieces can be cleared with one jump, taller ones need a double jump. Nothing is labelled by hand.
 

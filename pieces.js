@@ -115,6 +115,20 @@ function cumLengths(verts) {
 	return cum;
 }
 
+// The point at a given distance along a line.
+function pointAlong(verts, cum, d) {
+	for (let i = 1; i < verts.length; i++) {
+		if (cum[i] >= d) {
+			const t = cum[i] === cum[i - 1] ? 1 : (d - cum[i - 1]) / (cum[i] - cum[i - 1]);
+			return {
+				x: verts[i - 1].x + (verts[i].x - verts[i - 1].x) * t,
+				y: verts[i - 1].y + (verts[i].y - verts[i - 1].y) * t,
+			};
+		}
+	}
+	return verts[verts.length - 1];
+}
+
 function makePiece(wa, wb) {
 	const a = toLocal(wa, 0);
 	const b = toLocal(wb, 2);

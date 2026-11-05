@@ -92,12 +92,25 @@ function addFlat(len) {
 		b: [{ x: 0, y: 2 * SCALE }, { x: len, y: 2 * SCALE }],
 		la: [0, len],
 		lb: [0, len],
+		f: 0,
+		penSpeed: PEN_FLAT_SPEED,
 	});
 	genX += len;
 }
 
 function addPiece(p) {
-	pieces.push({ x0: genX, w: p.w, H: p.H, a: p.a, b: p.b, la: p.la, lb: p.lb });
+	const arc = p.la[p.la.length - 1];
+	pieces.push({
+		x0: genX,
+		w: p.w,
+		H: p.H,
+		a: p.a,
+		b: p.b,
+		la: p.la,
+		lb: p.lb,
+		f: 0,
+		penSpeed: Math.max(PEN_FLAT_SPEED, arc / PEN_SHAPE_FRAMES),
+	});
 	for (const o of p.obstacles) obstacles.push(genX + o.end);
 	genX += p.w;
 	genObstacles += p.obstacles.length;
@@ -205,9 +218,21 @@ function onJumpPress() {
 	}
 }
 
+// The pen draws the first piece that is not finished yet, as fast as it can,
+// but never further right than PEN_MAX_X on screen.
+function stepPen() {
+	const p = pieces.find((q) => q.f < 1);
+	if (!p) return;
+	const total = p.la[p.la.length - 1];
+	const nf = Math.min(1, p.f + p.penSpeed / total);
+	const tip = pointAlong(p.a, p.la, nf * total);
+	if (p.x0 + tip.x - dist <= PEN_MAX_X) p.f = nf;
+}
+
 // One simulation step (1/60 s).
 function stepGame() {
 	updateParticles();
+	stepPen();
 	if (state !== "playing") return;
 
 	speed = Math.min(SPEED_MAX, SPEED_START + cleared * SPEED_PER_OBSTACLE);

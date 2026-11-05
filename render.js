@@ -22,24 +22,18 @@ function drawGame() {
 	pop();
 }
 
-// The landscape is drawn by two pen tips. A piece starts being drawn when it reaches
-// PEN_X on screen and is finished by the time its end gets there, so the pen scribbles
-// through each tree and tower as it scrolls in.
+// The landscape is drawn by the pen (see stepPen in game.js): each piece shows only the part
+// drawn so far, so you watch the line scribble the trees and towers into place.
 function drawTerrain() {
 	stroke(255);
 	strokeWeight(STROKE_W);
 	noFill();
-	const tips = [];
 	for (const p of pieces) {
 		const sx = p.x0 - dist;
-		if (sx > LOGICAL_W + 20 || sx + p.w < -20) continue;
-		const f = Math.min(1, (dist + PEN_X - p.x0) / p.w);
-		if (f <= 0) continue;
-		const ta = drawLine(p.a, p.la, sx, f);
-		const tb = drawLine(p.b, p.lb, sx, f);
-		if (f < 1) tips.push(ta, tb);
+		if (sx > LOGICAL_W + 20 || sx + p.w < -20 || p.f <= 0) continue;
+		drawLine(p.a, p.la, sx, p.f);
+		drawLine(p.b, p.lb, sx, p.f);
 	}
-	drawPenTips(tips);
 	drawLeftFade();
 }
 
@@ -63,16 +57,6 @@ function drawLine(verts, cum, sx, f) {
 	}
 	endShape();
 	return tip;
-}
-
-function drawPenTips(tips) {
-	drawingContext.save();
-	drawingContext.shadowBlur = 26;
-	drawingContext.shadowColor = "rgba(255,255,255,0.9)";
-	noStroke();
-	fill(255);
-	for (const t of tips) if (t) circle(t.x, t.y, 13);
-	drawingContext.restore();
 }
 
 // The oldest part of the line fades out on the left, like the original sketch's vanishing tail.

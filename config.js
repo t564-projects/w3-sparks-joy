@@ -8,9 +8,12 @@ const GROUND_Y = 410; // y of the ground line
 const SCALE = 3; // screen pixels per pixel of the hand-drawn PNGs
 const STROKE_W = 4;
 
-// The line draws itself: pen tips draw the landscape just before it scrolls into play,
-// and the oldest part of the line fades away on the left.
-const PEN_X = 780; // screen x where the pen tips draw
+// The line draws itself, like in the original sketch: a pen scribbles the landscape ahead
+// of the spark (fast, independent of the scroll), and the oldest part of the line fades
+// away on the left.
+const PEN_MAX_X = 700; // the pen never draws further right than this on screen
+const PEN_FLAT_SPEED = 14; // pen speed on flat ground, in pixels per frame
+const PEN_SHAPE_FRAMES = 45; // a tree or tower is scribbled in about this many frames
 const LEFT_FADE = 170; // width of the fade on the left edge
 
 // Spark (the player)

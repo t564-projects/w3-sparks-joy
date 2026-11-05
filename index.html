@@ -11,11 +11,12 @@
   </style>
 </head>
 <body>
-  <script src="config.js"></script>
-  <script src="trace.js"></script>
-  <script src="pieces.js"></script>
-  <script src="game.js"></script>
-  <script src="render.js"></script>
-  <script src="sketch.js"></script>
+  <script>
+    // load the game scripts with a changing ?v= so the browser never shows an old copy
+    const v = Date.now();
+    for (const f of ["config", "trace", "pieces", "game", "render", "sketch"]) {
+      document.write('<script src="' + f + '.js?v=' + v + '"><\/script>');
+    }
+  </script>
 </body>
 </html>
