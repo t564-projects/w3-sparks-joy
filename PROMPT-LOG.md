@@ -105,6 +105,22 @@ Ran the real page headless with the loop running: the pen was drawing, but becau
 
 > it still looks static, I want it to look pretty much like it did before, just adding the game part, no big deal
 
-Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 64,964 output, 98,689 new input, 4,702,004 cached input, over 27 model calls (measured before the turn finished, so slightly low).
+Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 66,646 output, 101,538 new input, 5,084,348 cached input, over 29 model calls.
 
 Ran the original sketch frame by frame to see what it really did: a pen scribbling each shape in about 45 to 60 frames across the middle of the screen, running ahead of a slow camera. My pen was tied to the scroll speed, which is why it looked static. Rebuilt it: the pen now draws each piece fast and on its own pace (capped at 700 px on screen so everything near the spark is drawn), and the glowing dots are gone. `index.html` also loads the scripts with a changing `?v=` so browsers never show an old copy. Checked in frame-by-frame screenshots. Commit `5379c77`.
+
+## 13. Still not seeing the drawing
+
+> I still dont see the lines being built like the original draw (like at all)
+
+Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 33,724 output, 25,634 new input, 3,143,883 cached input, over 16 model calls.
+
+I could not reproduce it: the headless browser only runs a few frames of the real loop, and frame-by-frame stepping showed the pen working. Instead of guessing again I added a small "build: pen v3" label in the bottom-left corner so we could tell whether you were looking at an old copy, and asked you to check it. Commit `27b2b43`.
+
+## 14. Fill the full page
+
+> its working now, but it looks a little broke cause its not full page (on the right side is black
+
+Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 31,618 output, 43,038 new input, 3,108,921 cached input, over 15 model calls (measured before the turn finished, so slightly low).
+
+The drawing was working once the right version loaded, but the pen stopped about 73% of the way across and the game sat in a 16:9 box. Now the game fills the whole window width (wider windows see further ahead), the pen draws out to the right edge, and it speeds up to catch up whenever it falls behind the edge, so the line always reaches it. Checked on a wide and a normal window: after the first second the drawn line stays within about 2% of the right edge. The build label now reads "pen v4 (full width)". Commit `8544498`.
