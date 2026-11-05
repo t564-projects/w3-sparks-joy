@@ -13,6 +13,7 @@ function drawGame() {
 	drawingContext.clip();
 
 	drawTerrain();
+	drawBuildLabel();
 	drawTrail();
 	if (state !== "over") drawSpark();
 	drawParticles();
@@ -86,6 +87,16 @@ function drawSpark() {
 	}
 	endShape(CLOSE);
 	pop();
+}
+
+// Small label so it is obvious which version of the game is loaded.
+function drawBuildLabel() {
+	noStroke();
+	fill(90);
+	textFont("monospace");
+	textSize(12);
+	textAlign(LEFT, BOTTOM);
+	text("build: pen v3 (fast scribble, cap " + PEN_MAX_X + ")", 16, LOGICAL_H - 12);
 }
 
 function drawTrail() {
