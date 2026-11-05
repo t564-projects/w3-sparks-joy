@@ -67,11 +67,11 @@ function drawLine(verts, cum, sx, f) {
 
 function drawPenTips(tips) {
 	drawingContext.save();
-	drawingContext.shadowBlur = 14;
+	drawingContext.shadowBlur = 26;
 	drawingContext.shadowColor = "rgba(255,255,255,0.9)";
 	noStroke();
 	fill(255);
-	for (const t of tips) if (t) circle(t.x, t.y, 8);
+	for (const t of tips) if (t) circle(t.x, t.y, 13);
 	drawingContext.restore();
 }
 
