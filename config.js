@@ -1,8 +1,8 @@
 // Game settings. Everything you might want to tweak lives here.
 
-// The game is drawn on a fixed 960x540 canvas that is scaled to fit the window,
-// so it plays the same on every screen size.
-const LOGICAL_W = 960;
+// The game is 540 units tall and at least 960 wide. It is scaled to fit the window and
+// uses the full width (wider windows just see further ahead), so it plays the same everywhere.
+const LOGICAL_W = 960; // minimum width
 const LOGICAL_H = 540;
 const GROUND_Y = 410; // y of the ground line
 const SCALE = 3; // screen pixels per pixel of the hand-drawn PNGs
@@ -11,8 +11,9 @@ const STROKE_W = 4;
 // The line draws itself, like in the original sketch: a pen scribbles the landscape ahead
 // of the spark (fast, independent of the scroll), and the oldest part of the line fades
 // away on the left.
-const PEN_MAX_X = 700; // the pen never draws further right than this on screen
+const PEN_OVERSHOOT = 30; // the pen draws out to just past the right edge of the screen
 const PEN_FLAT_SPEED = 14; // pen speed on flat ground, in pixels per frame
+const PEN_CATCHUP = 2.5; // how much faster the pen goes when it is behind the right edge
 const PEN_SHAPE_FRAMES = 45; // a tree or tower is scribbled in about this many frames
 const LEFT_FADE = 170; // width of the fade on the left edge
 

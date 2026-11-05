@@ -1,5 +1,8 @@
 // Game state, rules and terrain generation (no drawing here, see render.js).
 
+// Visible width of the game in game units (set from the window size, see updateView).
+let viewW = LOGICAL_W;
+
 let state = "ready"; // "ready" | "playing" | "over"
 let overFrame = 0;
 
@@ -128,7 +131,7 @@ function pickFrom(pool) {
 }
 
 function generateAhead() {
-	while (genX < dist + LOGICAL_W + 500) {
+	while (genX < dist + viewW + 500) {
 		if (!singlePhaseDone) {
 			const remaining = SINGLE_ONLY_COUNT - genObstacles;
 			let candidates = singlePool.filter((p) => p !== lastPiece && p.obstacles.length <= remaining);
@@ -219,14 +222,17 @@ function onJumpPress() {
 }
 
 // The pen draws the first piece that is not finished yet, as fast as it can,
-// but never further right than PEN_MAX_X on screen.
+// but never further right than the edge of the screen (plus PEN_OVERSHOOT).
 function stepPen() {
 	const p = pieces.find((q) => q.f < 1);
 	if (!p) return;
 	const total = p.la[p.la.length - 1];
-	const nf = Math.min(1, p.f + p.penSpeed / total);
+	// if the pen has fallen behind the right edge of the screen, it hurries to catch up
+	const now = pointAlong(p.a, p.la, p.f * total);
+	const behind = p.x0 + now.x - dist < viewW - 80;
+	const nf = Math.min(1, p.f + (p.penSpeed * (behind ? PEN_CATCHUP : 1)) / total);
 	const tip = pointAlong(p.a, p.la, nf * total);
-	if (p.x0 + tip.x - dist <= PEN_MAX_X) p.f = nf;
+	if (p.x0 + tip.x - dist <= viewW + PEN_OVERSHOOT) p.f = nf;
 }
 
 // One simulation step (1/60 s).
