@@ -65,6 +65,22 @@ Built **linescape run**. The pieces stay random and unlabeled: at load each one 
 
 > also, can we keep a track of the prompts I am sending here, same thing we did for the w2-makes-life-easier project (you can access in the git/ folder as well to see how it looks and copy it)
 
-Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 3,645 output, 14,091 new input, 1,301,758 cached input, over 10 model calls (measured before the turn finished, so slightly low).
+Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 14,544 output, 23,116 new input, 1,976,132 cached input, over 15 model calls.
 
-Created this file in the same format as the one in `w2-make-life-easier`, and linked it from the README. Commit: the one that adds this file (a commit can't contain its own id).
+Created this file in the same format as the one in `w2-make-life-easier`, and linked it from the README. Commit `3d7a10d`.
+
+## 8. How can I test it?
+
+> how can I test it?
+
+Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 1,559 output, 3,237 new input, 837,618 cached input, over 6 model calls.
+
+Started a local server at http://localhost:8000 and explained what to check (jumping, the unlock banner, game over, the saved best score), plus a quick way to try double jump by lowering `SINGLE_ONLY_COUNT` in `config.js`. No commit.
+
+## 9. Keep the line drawing
+
+> I like the game, but I actually wanted to keep the line drawing, you lost the essence of the thing
+
+Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 30,570 output, 55,014 new input, 1,578,654 cached input, over 11 model calls (measured before the turn finished, so slightly low).
+
+Brought back the pen: the landscape is now drawn live by two glowing pen tips near the right edge, scribbling each tree and tower into place as it scrolls in, and the oldest part of the line fades away on the left like the original's vanishing tail. Only the drawing changed; collision, jump rules and the piece sorting are the same. Checked in screenshots mid-drawing. Commit `2843847`.
