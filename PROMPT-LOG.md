@@ -161,6 +161,14 @@ Everything was already committed, so I pushed `main` to `origin` (`t564-projects
 
 > its not working, i got this - game, line 165:Uncaught Error: Exiting potential infinite loop (> 13 seconds)! (You can disable loop protection in sketch settings.)
 
-Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 36,523 output, 36,873 new input, 4,116,557 cached input, over 16 model calls (measured before the turn finished, so slightly low).
+Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 37,360 output, 39,501 new input, 4,648,550 cached input, over 18 model calls.
 
 OpenProcessing's loop protection slows every loop down and stops long ones; line 165 was just the busiest loop. The real cause was the piece check I added in entry 17, which ran all its simulated runs at once at startup. It now stops counting as soon as a piece clearly passes and tests one piece per frame behind a short "checking pieces" screen. Same pieces kept (13 single, 7 double) and the same three dropped; total time 88 ms instead of 304 ms, slowest single step 25 ms. Not tested inside OpenProcessing itself. Commit `7baa545`.
+
+## 20. A version for OpenProcessing and a version to run locally
+
+> maybe we should have a version of this for open processing and a version to run locally? so we dont break what we had and have a version that will work there?
+
+Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 20,661 output, 21,129 new input, 3,507,044 cached input, over 13 model calls (measured before the turn finished, so slightly low).
+
+Kept the local version as it was and added `make-openprocessing.py`, which generates `openprocessing/sketch.js` from the same source files: one file to paste, no piece check (it uses the list of pieces the check already dropped, so nothing heavy runs at startup), and no build label. Tested the generated file on its own: same 13 single and 7 double pieces, the spark starts and runs, no errors. README explains both versions and how to publish. Commit `a72c09d`.
