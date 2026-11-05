@@ -8,6 +8,11 @@ const GROUND_Y = 410; // y of the ground line
 const SCALE = 3; // screen pixels per pixel of the hand-drawn PNGs
 const STROKE_W = 4;
 
+// The line draws itself: pen tips draw the landscape just before it scrolls into play,
+// and the oldest part of the line fades away on the left.
+const PEN_X = 780; // screen x where the pen tips draw
+const LEFT_FADE = 170; // width of the fade on the left edge
+
 // Spark (the player)
 const PLAYER_X = 200; // fixed x on screen
 const SPARK_R = 13; // drawn radius

@@ -22,22 +22,69 @@ function drawGame() {
 	pop();
 }
 
+// The landscape is drawn by two pen tips. A piece starts being drawn when it reaches
+// PEN_X on screen and is finished by the time its end gets there, so the pen scribbles
+// through each tree and tower as it scrolls in.
 function drawTerrain() {
 	stroke(255);
 	strokeWeight(STROKE_W);
 	noFill();
+	const tips = [];
 	for (const p of pieces) {
 		const sx = p.x0 - dist;
 		if (sx > LOGICAL_W + 20 || sx + p.w < -20) continue;
-		drawLine(p.a, sx);
-		drawLine(p.b, sx);
+		const f = Math.min(1, (dist + PEN_X - p.x0) / p.w);
+		if (f <= 0) continue;
+		const ta = drawLine(p.a, p.la, sx, f);
+		const tb = drawLine(p.b, p.lb, sx, f);
+		if (f < 1) tips.push(ta, tb);
 	}
+	drawPenTips(tips);
+	drawLeftFade();
 }
 
-function drawLine(verts, sx) {
+// Draws the line up to fraction f of its length; returns where the pen tip is.
+function drawLine(verts, cum, sx, f) {
+	const target = f * cum[cum.length - 1];
+	let tip = null;
 	beginShape();
-	for (const v of verts) vertex(sx + v.x, GROUND_Y + v.y);
+	for (let i = 0; i < verts.length; i++) {
+		const v = verts[i];
+		if (cum[i] <= target) {
+			vertex(sx + v.x, GROUND_Y + v.y);
+			tip = { x: sx + v.x, y: GROUND_Y + v.y };
+		} else {
+			const t = (target - cum[i - 1]) / (cum[i] - cum[i - 1]);
+			const u = verts[i - 1];
+			tip = { x: sx + u.x + (v.x - u.x) * t, y: GROUND_Y + u.y + (v.y - u.y) * t };
+			vertex(tip.x, tip.y);
+			break;
+		}
+	}
 	endShape();
+	return tip;
+}
+
+function drawPenTips(tips) {
+	drawingContext.save();
+	drawingContext.shadowBlur = 14;
+	drawingContext.shadowColor = "rgba(255,255,255,0.9)";
+	noStroke();
+	fill(255);
+	for (const t of tips) if (t) circle(t.x, t.y, 8);
+	drawingContext.restore();
+}
+
+// The oldest part of the line fades out on the left, like the original sketch's vanishing tail.
+function drawLeftFade() {
+	const ctx = drawingContext;
+	ctx.save();
+	const grad = ctx.createLinearGradient(0, 0, LEFT_FADE, 0);
+	grad.addColorStop(0, "rgba(0,0,0,1)");
+	grad.addColorStop(1, "rgba(0,0,0,0)");
+	ctx.fillStyle = grad;
+	ctx.fillRect(0, 0, LEFT_FADE, LOGICAL_H);
+	ctx.restore();
 }
 
 function drawSpark() {

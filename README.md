@@ -1,6 +1,6 @@
 # w3-sparks-joy
 
-**linescape run** is an endless runner made by remixing [linescape game](https://openprocessing.org/@lfares/3054716) on OpenProcessing. The scrolling line landscape is now the course: run as a little spark and jump over the trees and towers, built with [p5.js](https://p5js.org/).
+**linescape run** is an endless runner made by remixing [linescape game](https://openprocessing.org/@lfares/3054716) on OpenProcessing. The line landscape, still drawn live by a pen, is now the course: run as a little spark and jump over the trees and towers, built with [p5.js](https://p5js.org/).
 
 This project is part of the EDU T564A class, Week 3: build something that sparks joy by remixing projects from the OpenProcessing community.
 
@@ -20,6 +20,8 @@ This project is part of the EDU T564A class, Week 3: build something that sparks
 A server is needed because the sketch loads images, which browsers block from `file://`.
 
 ## How it works
+
+The line draws itself: two glowing pen tips scribble each tree and tower into place just before it scrolls into play, and the oldest part of the line fades away on the left, like in the original sketch.
 
 The landscape pieces are still the hand-drawn shapes from the original sketch, picked at random. When the game loads, it measures how tall each piece is and sorts them using the jump height: short pieces can be cleared with one jump, taller ones need a double jump. Nothing is labelled by hand.
 

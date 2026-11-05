@@ -106,6 +106,15 @@ function findObstacles(H) {
 	return merged;
 }
 
+// Running length along a line, so the pen can draw it part way.
+function cumLengths(verts) {
+	const cum = [0];
+	for (let i = 1; i < verts.length; i++) {
+		cum.push(cum[i - 1] + Math.hypot(verts[i].x - verts[i - 1].x, verts[i].y - verts[i - 1].y));
+	}
+	return cum;
+}
+
 function makePiece(wa, wb) {
 	const a = toLocal(wa, 0);
 	const b = toLocal(wb, 2);
@@ -113,7 +122,7 @@ function makePiece(wa, wb) {
 	const H = buildHeights([a, b], w);
 	let hmax = 0;
 	for (const v of H) hmax = Math.max(hmax, v);
-	return { a, b, w, H, hmax, obstacles: findObstacles(H) };
+	return { a, b, la: cumLengths(a), lb: cumLengths(b), w, H, hmax, obstacles: findObstacles(H) };
 }
 
 function buildPieceLibrary(images) {

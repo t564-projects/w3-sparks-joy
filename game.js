@@ -90,12 +90,14 @@ function addFlat(len) {
 		H: null,
 		a: [{ x: 0, y: 0 }, { x: len, y: 0 }],
 		b: [{ x: 0, y: 2 * SCALE }, { x: len, y: 2 * SCALE }],
+		la: [0, len],
+		lb: [0, len],
 	});
 	genX += len;
 }
 
 function addPiece(p) {
-	pieces.push({ x0: genX, w: p.w, H: p.H, a: p.a, b: p.b });
+	pieces.push({ x0: genX, w: p.w, H: p.H, a: p.a, b: p.b, la: p.la, lb: p.lb });
 	for (const o of p.obstacles) obstacles.push(genX + o.end);
 	genX += p.w;
 	genObstacles += p.obstacles.length;
