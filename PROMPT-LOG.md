@@ -129,6 +129,14 @@ The drawing was working once the right version loaded, but the pen stopped about
 
 > I feel like the drawing was slowly/better before you fix the right side, did you change something?
 
-Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 23,691 output, 23,262 new input, 1,763,030 cached input, over 8 model calls (measured before the turn finished, so slightly low).
+Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 24,869 output, 25,094 new input, 2,219,278 cached input, over 10 model calls.
 
 Yes: fixing the right side had changed two things, the pen limit (from 73% of the screen to the right edge) and a catch-up boost that made the pen 2.5x faster whenever it fell behind. Removed the boost and put the limit back at 73% of the width, which restores the slower scribble in the middle of the screen. To avoid the black right side without those changes, plain ground lines now run from the pen out to the right edge, and the pen scribbles the trees and towers on top of them. Build label now reads "pen v5". Commit `af0b73e`.
+
+## 16. Go back to how the pen was, just wider
+
+> it looks weird now, it just show out of nowhere, go back to the way it was when the screen was broken and just expand it without changing the way you create it
+
+Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 17,559 output, 21,549 new input, 2,075,922 cached input, over 9 model calls (measured before the turn finished, so slightly low).
+
+The plain ground lines I had added ahead of the pen made the ground appear out of nowhere, so I removed them. The pen is back to drawing the way it did before (same speed, no boost, nothing drawn ahead of it); the only difference from that version is that it now reaches the right edge of the full-width screen. Measured: after the first few seconds the drawn line stays around 90 to 100% of the screen width; in the first seconds the pen is still drawing its way across from the left, like in the original. Build label reads "pen v6". Commit `de1bd68`.
