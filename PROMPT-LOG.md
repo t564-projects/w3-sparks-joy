@@ -145,6 +145,14 @@ The plain ground lines I had added ahead of the pen made the ground appear out o
 
 > there is a little double house with the first one with a chimini that I cant pass, seems to be done wrongly, can you fix it?
 
-Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 23,706 output, 24,828 new input, 2,168,982 cached input, over 9 model calls (measured before the turn finished, so slightly low).
+Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 24,970 output, 26,842 new input, 2,663,517 cached input, over 11 model calls.
 
 That was piece #18, two houses so close together that a single jump only cleared it if pressed in a 2-frame window (about 1/30 of a second); my earlier test had shown this, but I had only judged pieces by height. Added `check.js`: at load every piece is played in the background with many jump timings (start speed and top speed) and dropped if it has no comfortable window. It removed the double house, one other tight piece (#24) and the tightest double-jump piece (#30), leaving 13 single and 7 double pieces. The check takes about 0.3 seconds at load. Commit `b4ac5d9`.
+
+## 18. Push and publishing on OpenProcessing
+
+> lets commit and push, and tell me how to put this back to the open processing community now
+
+Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 5,596 output, 4,538 new input, 1,244,993 cached input, over 5 model calls (measured before the turn finished, so slightly low).
+
+Everything was already committed, so I pushed `main` to `origin` (`t564-projects/w3-sparks-joy`). Explained how to publish the game on OpenProcessing: update the existing remix sketch (or fork it), paste the code files in as tabs in order, drop the `index.html` and the build label, and publish it. No code commit; this log entry was pushed with the next commit.
