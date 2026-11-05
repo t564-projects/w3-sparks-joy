@@ -1,8 +1,16 @@
 # w3-sparks-joy
 
-A remix of [linescape game](https://openprocessing.org/@lfares/3054716) on OpenProcessing: a scrolling landscape drawn with one continuous white line, built with [p5.js](https://p5js.org/).
+**linescape run** is an endless runner made by remixing [linescape game](https://openprocessing.org/@lfares/3054716) on OpenProcessing. The scrolling line landscape is now the course: run as a little spark and jump over the trees and towers, built with [p5.js](https://p5js.org/).
 
 This project is part of the EDU T564A class, Week 3: build something that sparks joy by remixing projects from the OpenProcessing community.
+
+## How to play
+
+- **Jump:** SPACE, UP, W, click or tap.
+- **Score:** every obstacle you clear counts. Your best score is saved in the browser.
+- **Double jump:** the first 10 obstacles only need a single jump. After the 10th, double jump unlocks (a message shows at the top). Press jump again in mid-air to jump a second time, and taller obstacles start to appear.
+- **Restart:** press R or SPACE, or click the Restart button.
+- The game gets a little faster as you go.
 
 ## Run it
 
@@ -11,9 +19,17 @@ This project is part of the EDU T564A class, Week 3: build something that sparks
 
 A server is needed because the sketch loads images, which browsers block from `file://`.
 
+## How it works
+
+The landscape pieces are still the hand-drawn shapes from the original sketch, picked at random. When the game loads, it measures how tall each piece is and sorts them using the jump height: short pieces can be cleared with one jump, taller ones need a double jump. Nothing is labelled by hand.
+
 ## Files
 
 - `index.html` loads p5 and the scripts
-- `sketch.js` is the main sketch
-- `Tracer.js` and `ScrollingTracer.js` draw and scroll the line
-- `twolineAssets.png` and `twoline2.png` are the shapes the line follows
+- `config.js` has the settings (jump, speed, when double jump unlocks)
+- `trace.js` reads the PNGs and turns the lines into shapes (from the original sketch)
+- `pieces.js` measures the pieces and sorts them into single and double jump pieces
+- `game.js` has the rules: jumping, collisions, score, terrain
+- `render.js` draws everything
+- `sketch.js` connects it all to p5
+- `twolineAssets.png` and `twoline2.png` are the hand-drawn shapes
