@@ -81,6 +81,30 @@ Started a local server at http://localhost:8000 and explained what to check (jum
 
 > I like the game, but I actually wanted to keep the line drawing, you lost the essence of the thing
 
-Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 30,570 output, 55,014 new input, 1,578,654 cached input, over 11 model calls (measured before the turn finished, so slightly low).
+Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 32,804 output, 60,869 new input, 2,040,450 cached input, over 14 model calls.
 
 Brought back the pen: the landscape is now drawn live by two glowing pen tips near the right edge, scribbling each tree and tower into place as it scrolls in, and the oldest part of the line fades away on the left like the original's vanishing tail. Only the drawing changed; collision, jump rules and the piece sorting are the same. Checked in screenshots mid-drawing. Commit `2843847`.
+
+## 10. Can't see the lines drawing
+
+> did you also rerun? cause I cant see the lines drawing
+
+Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 1,560 output, 1,972 new input, 627,280 cached input, over 4 model calls.
+
+Checked that the server was serving the new files (it was) and guessed the browser was showing a cached copy, so I asked for a hard refresh. No commit.
+
+## 11. Still static
+
+> nope, I dont see it, its as static as before
+
+Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 14,017 output, 18,064 new input, 1,909,795 cached input, over 12 model calls.
+
+Ran the real page headless with the loop running: the pen was drawing, but because it stayed at one spot on screen it looked like a static line with a dot at the end on flat ground. Switched to a server that sends no-cache headers and made the pen tips bigger and brighter. Commit `178400c`. (This did not fix what you were seeing, see entry 12.)
+
+## 12. Make it look like the original
+
+> it still looks static, I want it to look pretty much like it did before, just adding the game part, no big deal
+
+Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 64,964 output, 98,689 new input, 4,702,004 cached input, over 27 model calls (measured before the turn finished, so slightly low).
+
+Ran the original sketch frame by frame to see what it really did: a pen scribbling each shape in about 45 to 60 frames across the middle of the screen, running ahead of a slow camera. My pen was tied to the scroll speed, which is why it looked static. Rebuilt it: the pen now draws each piece fast and on its own pace (capped at 700 px on screen so everything near the spark is drawn), and the glowing dots are gone. `index.html` also loads the scripts with a changing `?v=` so browsers never show an old copy. Checked in frame-by-frame screenshots. Commit `5379c77`.
