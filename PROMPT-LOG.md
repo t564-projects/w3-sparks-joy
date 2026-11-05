@@ -153,6 +153,14 @@ That was piece #18, two houses so close together that a single jump only cleared
 
 > lets commit and push, and tell me how to put this back to the open processing community now
 
-Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 5,596 output, 4,538 new input, 1,244,993 cached input, over 5 model calls (measured before the turn finished, so slightly low).
+Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 6,525 output, 5,821 new input, 1,495,334 cached input, over 6 model calls.
 
 Everything was already committed, so I pushed `main` to `origin` (`t564-projects/w3-sparks-joy`). Explained how to publish the game on OpenProcessing: update the existing remix sketch (or fork it), paste the code files in as tabs in order, drop the `index.html` and the build label, and publish it. No code commit; this log entry was pushed with the next commit.
+
+## 19. Error on OpenProcessing: possible infinite loop
+
+> its not working, i got this - game, line 165:Uncaught Error: Exiting potential infinite loop (> 13 seconds)! (You can disable loop protection in sketch settings.)
+
+Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 36,523 output, 36,873 new input, 4,116,557 cached input, over 16 model calls (measured before the turn finished, so slightly low).
+
+OpenProcessing's loop protection slows every loop down and stops long ones; line 165 was just the busiest loop. The real cause was the piece check I added in entry 17, which ran all its simulated runs at once at startup. It now stops counting as soon as a piece clearly passes and tests one piece per frame behind a short "checking pieces" screen. Same pieces kept (13 single, 7 double) and the same three dropped; total time 88 ms instead of 304 ms, slowest single step 25 ms. Not tested inside OpenProcessing itself. Commit `7baa545`.
