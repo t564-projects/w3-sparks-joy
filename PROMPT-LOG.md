@@ -121,6 +121,14 @@ I could not reproduce it: the headless browser only runs a few frames of the rea
 
 > its working now, but it looks a little broke cause its not full page (on the right side is black
 
-Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 31,618 output, 43,038 new input, 3,108,921 cached input, over 15 model calls (measured before the turn finished, so slightly low).
+Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 32,966 output, 45,361 new input, 3,546,038 cached input, over 17 model calls.
 
 The drawing was working once the right version loaded, but the pen stopped about 73% of the way across and the game sat in a 16:9 box. Now the game fills the whole window width (wider windows see further ahead), the pen draws out to the right edge, and it speeds up to catch up whenever it falls behind the edge, so the line always reaches it. Checked on a wide and a normal window: after the first second the drawn line stays within about 2% of the right edge. The build label now reads "pen v4 (full width)". Commit `8544498`.
+
+## 15. The drawing looked better before
+
+> I feel like the drawing was slowly/better before you fix the right side, did you change something?
+
+Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 23,691 output, 23,262 new input, 1,763,030 cached input, over 8 model calls (measured before the turn finished, so slightly low).
+
+Yes: fixing the right side had changed two things, the pen limit (from 73% of the screen to the right edge) and a catch-up boost that made the pen 2.5x faster whenever it fell behind. Removed the boost and put the limit back at 73% of the width, which restores the slower scribble in the middle of the screen. To avoid the black right side without those changes, plain ground lines now run from the pen out to the right edge, and the pen scribbles the trees and towers on top of them. Build label now reads "pen v5". Commit `af0b73e`.
