@@ -19,6 +19,13 @@ This project is part of the EDU T564A class, Week 3: build something that sparks
 
 A server is needed because the sketch loads images, which browsers block from `file://`.
 
+## Two versions
+
+- **Local version** (the files in this folder): the full game, run with the server above. Edit this one.
+- **OpenProcessing version** (`openprocessing/sketch.js`): the same game as a single file to paste into an OpenProcessing sketch. It is generated from the local files, so never edit it by hand: change the local files and run `python3 make-openprocessing.py`. It skips the piece check (OpenProcessing stops long loops) and uses the list of pieces the check already dropped, and it has no build label.
+
+To publish on OpenProcessing: open your sketch, set p5.js to 1.11.x, keep the two PNGs in the sketch files, and replace the code with the contents of `openprocessing/sketch.js` (one tab named `sketch.js`; delete the other tabs).
+
 ## How it works
 
 The line draws itself, like in the original sketch: a pen scribbles each tree and tower into place ahead of the spark (fast, on its own pace, not tied to the scroll), and the oldest part of the line fades away on the left.
@@ -37,4 +44,5 @@ The landscape pieces are still the hand-drawn shapes from the original sketch, p
 - `game.js` has the rules: jumping, collisions, score, terrain
 - `render.js` draws everything
 - `sketch.js` connects it all to p5
+- `make-openprocessing.py` builds `openprocessing/sketch.js` from the files above
 - `twolineAssets.png` and `twoline2.png` are the hand-drawn shapes
